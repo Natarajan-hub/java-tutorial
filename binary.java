@@ -1,49 +1,26 @@
-import java.util.Scanner;
+class Binary{
+ static String  add(String a, String b){
+    int i = a.length() - 1;
+    int j = b.length() - 1;
+    int c = 0;
+    int b1, b2,sum;
+    String result = "";
+    while(i >= 0 || j >= 0 || c == 1){
+        b1 = (i >= 0) ? a.charAt(i) - '0' : 0;
+        b2 = (j >= 0) ? b.charAt(j) - '0' : 0;
+        sum = b1 + b2+ c ;
+        c=sum%2;
+        sum=sum/2;
+        result = c + result;
+        i--;
+       j--;
+}
+return result;
+}
+public static void main(String args[]){
 
-class Binary {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-
-        System.out.print("Enter first binary number: ");
-        int binary1 = sc.nextInt();
-
-        System.out.print("Enter second binary number: ");
-        int binary2 = sc.nextInt();
-
-        int decimal1 = 0, decimal2 = 0;
-        int power = 1;
-
-        int temp = binary1;
-
-        while (temp > 0) {
-            int digit = temp % 10;
-            decimal1 = decimal1 + digit * power;
-            power = power * 2;
-            temp = temp / 10;
-        }
-
-        power = 1;
-        temp = binary2;
-
-        while (temp > 0) {
-            int digit = temp % 10;
-            decimal2 = decimal2 + digit * power;
-            power = power * 2;
-            temp = temp / 10;
-        }
-
-        int sum = decimal1 + decimal2;
-
-        int octal = 0;
-        int place = 1;
-
-        while (sum > 0) {
-            int remainder = sum % 8;
-            octal = octal + remainder * place;
-            place = place * 10;
-            sum = sum / 8;
-        }
-
-        System.out.println("Octal result: " + octal);
-    }
+    String a = "1101";
+    String b = "1011";
+    System.out.println(add(a, b));
+}
 }
